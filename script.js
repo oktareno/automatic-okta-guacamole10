@@ -1,12 +1,12 @@
 const products=[
- {id:1,name:"Cincin Couple Titanium",cat:"Cincin",price:149000,fit:"cover",bg:"#e9ecef",img:"images/cincin-titanium.jpg"},
- {id:2,name:"Jam Tangan Kulit Rose Gold",cat:"Jam",price:329000,fit:"contain",bg:"#ffffff",img:"images/jam-kulit.jpg"},
- {id:3,name:"Kacamata Hitam Oval Anti UV",cat:"Kacamata",price:119000,fit:"cover",bg:"#d5d7da",img:"images/kacamata-hitam.jpg"},
- {id:4,name:"Kacamata Frame Bulat Titanium",cat:"Kacamata",price:189000,fit:"contain",bg:"#f3f6ff",img:"images/kacamata-bulat.jpg"},
- {id:5,name:"Kalung Liontin H Emas Putih",cat:"Kalung",price:99000,fit:"cover",bg:"#efe6d6",img:"images/kalung-liontin.jpg"},
- {id:6,name:"Smartwatch Sport Biru",cat:"Jam",price:399000,fit:"cover",bg:"#000000",img:"images/smartwatch.jpg"},
- {id:7,name:"Tas Selempang Kanvas",cat:"Tas",price:179000,fit:"cover",bg:"#ffffff",img:"images/tas-kanvas.jpg"},
- {id:8,name:"Topi Baseball Hitam Berlubang",cat:"Topi",price:69000,fit:"cover",bg:"#d9d9d9",img:"images/topi-baseball.jpg"}
+ {id:1,name:"Cincin Couple Titanium",cat:"Cincin",price:149000,fit:"cover",bg:"#e9ecef",img:"cincin-titanium.jpg"},
+ {id:2,name:"Jam Tangan Kulit Rose Gold",cat:"Jam",price:329000,fit:"contain",bg:"#ffffff",img:"jam-kulit.jpg"},
+ {id:3,name:"Kacamata Hitam Oval Anti UV",cat:"Kacamata",price:119000,fit:"cover",bg:"#d5d7da",img:"kacamata-hitam.jpg"},
+ {id:4,name:"Kacamata Frame Bulat Titanium",cat:"Kacamata",price:189000,fit:"contain",bg:"#f3f6ff",img:"kacamata-bulat.jpg"},
+ {id:5,name:"Kalung Liontin H Emas Putih",cat:"Kalung",price:99000,fit:"cover",bg:"#efe6d6",img:"kalung-liontin.jpg"},
+ {id:6,name:"Smartwatch Sport Biru",cat:"Jam",price:399000,fit:"cover",bg:"#000000",img:"smartwatch.jpg"},
+ {id:7,name:"Tas Selempang Kanvas",cat:"Tas",price:179000,fit:"cover",bg:"#ffffff",img:"tas-kanvas.jpg"},
+ {id:8,name:"Topi Baseball Hitam Berlubang",cat:"Topi",price:69000,fit:"cover",bg:"#d9d9d9",img:"topi-baseball.jpg"}
 ];
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
