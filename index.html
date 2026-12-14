@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kilau – Toko Aksesoris</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Kilau</div>
+  <div class="search"><input id="q" type="search" placeholder="Cari jam, kacamata, tas…" aria-label="Cari produk"></div>
+  <button class="cart-btn" id="openCart">Keranjang (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <h1>Aksesoris kecil, gaya yang terasa besar.</h1>
+  <p>Perhiasan, jam, kacamata, tas, dan topi pilihan untuk dipakai sehari-hari. Gratis ongkir untuk belanja di atas Rp300.000.</p>
+</section>
+
+<main>
+  <div class="cats" id="cats" role="group" aria-label="Kategori"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>© 2026 Kilau. Contoh toko demo, pembayaran tidak sungguhan.</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside id="drawer" aria-label="Keranjang belanja" aria-hidden="true">
+  <div class="cart-head"><h2>Keranjang</h2><button class="close" id="closeCart" aria-label="Tutup keranjang">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+    <button class="primary" id="checkout">Lanjut ke pembayaran</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Pembayaran">
+  <div id="formView">
+    <h2>Data pengiriman</h2>
+    <label for="nama">Nama lengkap</label><input id="nama" autocomplete="name">
+    <label for="hp">Nomor WhatsApp</label><input id="hp" type="tel" autocomplete="tel">
+    <label for="alamat">Alamat lengkap</label><textarea id="alamat" rows="3" autocomplete="street-address"></textarea>
+    <div class="err" id="err"></div>
+    <p>Total bayar: <strong id="payTotal"></strong></p>
+    <button class="primary" id="placeOrder">Buat pesanan</button>
+    <button class="rm" id="cancelOrder" style="margin-top:10px">Kembali</button>
+  </div>
+  <div id="doneView" style="display:none">
+    <h2>Pesanan diterima</h2>
+    <p id="doneMsg"></p>
+    <button class="primary" id="doneClose">Lanjut belanja</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
