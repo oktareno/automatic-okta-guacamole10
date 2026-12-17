@@ -157,6 +157,11 @@
     };
 
     cekAkses();
+    // Ambil pesanan baru otomatis setiap 15 detik
+    setInterval(() => {
+      const sedangMemilih = document.activeElement?.tagName === "SELECT";
+      if (!$("#panel").hidden && !document.hidden && !sedangMemilih) muat();
+    }, 15000);
   </script>
 </body>
 </html>

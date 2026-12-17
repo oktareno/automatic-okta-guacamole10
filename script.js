@@ -10,7 +10,6 @@ const produk = [
   { id: 8, nama: "Layang-layang", kategori: "Luar Ruang", harga: 25000, gambar: "🪁" }
 ];
 
-const NOMOR_WA = "6282179669172"; // format internasional: 62 menggantikan 0
 const $ = (s) => document.querySelector(s);
 const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
 const keranjang = {}; // { idProduk: jumlah }
@@ -89,7 +88,7 @@ $("#tutup").addEventListener("click", () => ($("#keranjang").hidden = true));
 // Dipakai oleh form keranjang dan Form Pemesanan
 async function kirimPesanan(form, item, pesan) {
   if (!pengguna) {
-    pesan.textContent = "Silakan masuk dulu untuk memesan.";
+    pesan.textContent = "Pesanan BELUM terkirim. Masuk dulu, lalu tekan tombol pesan lagi.";
     $("#dialogAkun").showModal();
     return false;
   }
@@ -103,35 +102,18 @@ async function kirimPesanan(form, item, pesan) {
   const total = item.reduce((t, i) => t + i.harga * i.jumlah, 0);
   const tombol = form.querySelector("button[type=submit]");
 
-  // Tab dibuka sebelum menyimpan agar tidak diblokir browser
-  const tabWa = window.open("", "_blank");
   tombol.disabled = true;
   pesan.textContent = "Mengirim pesanan...";
   const { error } = await db.from("pesanan").insert({ ...isian, item, total });
   tombol.disabled = false;
 
   if (error) {
-    tabWa?.close();
     pesan.textContent = "Pesanan gagal disimpan: " + error.message;
     return false;
   }
 
-  const teks = [
-    "Halo, saya mau pesan:",
-    ...item.map((i) => `- ${i.nama} x${i.jumlah} = ${rupiah(i.harga * i.jumlah)}`),
-    `Total: ${rupiah(total)}`,
-    "",
-    `Nama: ${isian.nama}`,
-    `Kontak: ${isian.kontak}`,
-    isian.alamat ? `Alamat: ${isian.alamat}` : null,
-    isian.catatan ? `Catatan: ${isian.catatan}` : null
-  ].filter((baris) => baris !== null).join("\n");
-  const urlWa = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
-  if (tabWa) tabWa.location.href = urlWa;
-  else window.location.href = urlWa;
-
   form.reset();
-  pesan.textContent = "Pesanan tersimpan. Tekan kirim di WhatsApp untuk menyelesaikan.";
+  pesan.textContent = "Pesanan berhasil dikirim. Terima kasih!";
   return true;
 }
 
